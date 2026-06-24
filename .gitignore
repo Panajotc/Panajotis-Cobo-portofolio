@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+dist/
+*.log
+*.tsbuildinfo
+preview.out
+preview.err
+vite-preview.log
+vite-preview.err.log
+.DS_Store
