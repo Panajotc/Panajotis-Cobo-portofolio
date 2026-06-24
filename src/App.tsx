@@ -155,6 +155,23 @@ const projects = [
     features: ["Mobile UI", "Auth flow", "Remote data handling"],
     challenge: "Connected mobile screens to authenticated API-driven user journeys.",
     link: profile.github,
+    screenshots: [
+      {
+        src: "projects/marketplace-welcome.png",
+        alt: "React Native marketplace welcome screen with login and register actions",
+        label: "Welcome",
+      },
+      {
+        src: "projects/marketplace-listing-details.png",
+        alt: "React Native marketplace feed with item cards and prices",
+        label: "Feed",
+      },
+      {
+        src: "projects/marketplace-create-listing.png",
+        alt: "React Native marketplace create listing form with image, price, category, and post action",
+        label: "Create listing",
+      },
+    ],
   },
 ];
 
