@@ -69,7 +69,7 @@ const projects = [
     name: "SupportHub",
     label: "Primary case study",
     summary:
-      "A full-stack customer support platform that shows Panajotis can design business workflows, secure user access, and ship a complete application.",
+      "A full-stack customer support platform that shows I can design business workflows, secure user access, and ship a complete application.",
     stack: ["Laravel", "PHP", "MySQL", "React", "TypeScript", "Vite", "Sanctum", "PHPUnit", "GitHub Actions"],
     features: [
       "Authentication and authorization",
@@ -399,8 +399,9 @@ function App() {
             </h1>
             <p className="mt-4 text-2xl font-medium text-accent sm:text-3xl">{profile.title}</p>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
-              Full-stack engineer with professional software experience, technical support background,
-              automation exposure, and the business sense to build tools that solve real operational problems.
+              Software engineer with professional experience in web development, technical support,
+              automation, and business operations. I build practical applications that solve real-world
+              problems and improve business workflows.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -495,7 +496,7 @@ function App() {
           <SectionHeader
             eyebrow="About"
             title="A practical engineer with support, software, and operations context"
-            text="Panajotis is not presenting himself as a senior engineer. The strongest positioning is more valuable: a credible software engineer who has solved real technical and business problems, understands users, and can build complete applications."
+            text="I am not presenting myself as a senior engineer. The strongest positioning is more valuable: I am a credible software engineer who has solved real technical and business problems, understands users, and can build complete applications."
           />
           <motion.div {...fadeIn} className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
             <div className="rounded-lg border border-line bg-panel/70 p-6">
@@ -529,8 +530,8 @@ function App() {
         <section id="skills" className="bg-white/[0.025] px-5 py-20">
           <SectionHeader
             eyebrow="Skills"
-            title="A stack that maps cleanly to the roles he wants"
-            text="The skills are grouped for fast recruiter scanning and for technical interviewers who want to understand where he can contribute immediately."
+            title="A stack that maps cleanly to the roles I want"
+            text="The skills are grouped for fast recruiter scanning and for technical interviewers who want to understand where I can contribute immediately."
           />
           <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
             {skills.map((skill) => (
@@ -624,7 +625,7 @@ function App() {
           <SectionHeader
             eyebrow="Experience"
             title="A timeline with more than one kind of useful experience"
-            text="The story is intentionally broader than code alone: software delivery, support, data work, stakeholder communication, and operations discipline all strengthen his role fit."
+            text="My story is intentionally broader than code alone: software delivery, support, data work, stakeholder communication, and operations discipline all strengthen my role fit."
           />
           <div className="mx-auto max-w-4xl">
             {experience.map((item, index) => (
@@ -652,7 +653,7 @@ function App() {
                 Available for software, web, support, and solutions engineering conversations.
               </h2>
               <p className="mt-4 max-w-2xl leading-8 text-muted">
-                Panajotis brings full-stack project work, production experience, customer-facing support,
+                I bring full-stack project work, production experience, customer-facing support,
                 and business operations context. That combination is useful for teams that need builders who
                 can also understand the problem behind the ticket.
               </p>
@@ -662,7 +663,7 @@ function App() {
                 href={`mailto:${profile.email}`}
                 className="inline-flex items-center justify-between rounded-lg bg-white px-5 py-4 font-semibold text-ink transition hover:bg-copy"
               >
-                Email Panajotis
+                Email me
                 <Mail size={18} />
               </a>
               <a
