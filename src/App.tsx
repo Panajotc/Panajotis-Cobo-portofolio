@@ -77,6 +77,23 @@ const projects = [
       "Built around a real support-team workflow: intake, ownership, communication, status visibility, and management reporting.",
     link: profile.github,
     featured: true,
+    screenshots: [
+      {
+        src: "projects/supporthub-dashboard.png",
+        alt: "SupportHub dashboard with support overview and recent activity",
+        label: "Dashboard",
+      },
+      {
+        src: "projects/supporthub-ticket.png",
+        alt: "SupportHub ticket creation and filtering screen",
+        label: "Tickets",
+      },
+      {
+        src: "projects/supporthub-ticketdetails.png",
+        alt: "SupportHub ticket detail page with assignment, status, and attachments",
+        label: "Ticket detail",
+      },
+    ],
   },
   {
     name: "SuperMarket POS",
@@ -95,6 +112,23 @@ const projects = [
       "Turned retail operations into a simple, reliable interface for checkout, inventory updates, and reporting.",
     link: profile.github,
     featured: true,
+    screenshots: [
+      {
+        src: "projects/pos-register.png",
+        alt: "MarketLane POS register with product catalog and current sale panel",
+        label: "Register",
+      },
+      {
+        src: "projects/pos-inventory.png",
+        alt: "MarketLane POS inventory table with stock controls",
+        label: "Inventory",
+      },
+      {
+        src: "projects/pos-reports.png",
+        alt: "MarketLane POS reports dashboard with payment totals and low-stock alerts",
+        label: "Reports",
+      },
+    ],
   },
   {
     name: "Medical Desk",
@@ -176,7 +210,55 @@ function Pill({ children }: { children: string }) {
   );
 }
 
-function ProjectVisual({ featured }: { featured?: boolean }) {
+function ProjectVisual({
+  featured,
+  screenshots,
+  title = "Project interface",
+}: {
+  featured?: boolean;
+  screenshots?: Array<{ src: string; alt: string; label: string }>;
+  title?: string;
+}) {
+  if (screenshots?.length) {
+    const [primary, ...secondary] = screenshots;
+
+    return (
+      <div className="relative overflow-hidden rounded-lg border border-line bg-ink/80 p-3 shadow-glow">
+        <div className="mb-3 flex items-center gap-2 border-b border-line pb-3">
+          <span className="h-3 w-3 rounded-full bg-rose" />
+          <span className="h-3 w-3 rounded-full bg-gold" />
+          <span className="h-3 w-3 rounded-full bg-accent" />
+          <span className="ml-3 truncate text-xs font-medium text-muted">{title}</span>
+        </div>
+        <div className="overflow-hidden rounded-md border border-line bg-panel">
+          <img
+            src={primary.src}
+            alt={primary.alt}
+            className="aspect-[16/9] w-full object-cover object-top"
+            loading="lazy"
+          />
+        </div>
+        {secondary.length ? (
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {secondary.map((shot) => (
+              <figure key={shot.src} className="overflow-hidden rounded-md border border-line bg-panel">
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  className="aspect-[16/9] w-full object-cover object-top opacity-92 transition hover:scale-[1.02] hover:opacity-100"
+                  loading="lazy"
+                />
+                <figcaption className="border-t border-line px-3 py-2 text-xs font-medium text-muted">
+                  {shot.label}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div className="relative overflow-hidden rounded-lg border border-line bg-ink/80 p-3 shadow-glow">
       <div className="mb-3 flex items-center gap-2 border-b border-line pb-3">
@@ -328,7 +410,11 @@ function App() {
                   Full stack
                 </span>
               </div>
-              <ProjectVisual featured />
+              <ProjectVisual
+                featured
+                title="SupportHub product screens"
+                screenshots={projects[0].screenshots}
+              />
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {[
                   ["Auth", "Secure users"],
@@ -437,7 +523,11 @@ function App() {
                     : "border-line bg-white/[0.03]"
                 }`}
               >
-                <ProjectVisual featured={project.featured} />
+                <ProjectVisual
+                  featured={project.featured}
+                  title={`${project.name} product screens`}
+                  screenshots={project.screenshots}
+                />
                 <div>
                   <div className="mb-3 flex flex-wrap items-center gap-3">
                     <span className="rounded-full bg-accent/14 px-3 py-1 text-sm font-semibold text-accent">

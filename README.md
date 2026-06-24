@@ -1,4 +1,4 @@
-# Panajotis Cobo Portfolio
+# Panajotis Cobo Portofolio
 
 Recruiter-focused portfolio for Panajotis Cobo, built with React, TypeScript, Tailwind CSS, and Framer Motion.
 
