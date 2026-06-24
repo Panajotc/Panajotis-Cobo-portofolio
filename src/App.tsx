@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -13,7 +14,14 @@ import {
   ShieldCheck,
   Sparkles,
   TerminalSquare,
+  X,
 } from "lucide-react";
+
+type Screenshot = {
+  src: string;
+  alt: string;
+  label: string;
+};
 
 const profile = {
   name: "Panajotis Cobo",
@@ -214,10 +222,12 @@ function ProjectVisual({
   featured,
   screenshots,
   title = "Project interface",
+  onOpenScreenshot,
 }: {
   featured?: boolean;
-  screenshots?: Array<{ src: string; alt: string; label: string }>;
+  screenshots?: Screenshot[];
   title?: string;
+  onOpenScreenshot?: (screenshot: Screenshot) => void;
 }) {
   if (screenshots?.length) {
     const [primary, ...secondary] = screenshots;
@@ -230,28 +240,39 @@ function ProjectVisual({
           <span className="h-3 w-3 rounded-full bg-accent" />
           <span className="ml-3 truncate text-xs font-medium text-muted">{title}</span>
         </div>
-        <div className="overflow-hidden rounded-md border border-line bg-panel">
+        <button
+          type="button"
+          onClick={() => onOpenScreenshot?.(primary)}
+          className="group block w-full overflow-hidden rounded-md border border-line bg-panel text-left focus:outline-none focus:ring-2 focus:ring-accent"
+          aria-label={`Open ${primary.label} screenshot`}
+        >
           <img
             src={primary.src}
             alt={primary.alt}
-            className="aspect-[16/9] w-full object-cover object-top"
+            className="aspect-[16/9] w-full object-cover object-top transition duration-300 group-hover:scale-[1.015]"
             loading="lazy"
           />
-        </div>
+        </button>
         {secondary.length ? (
           <div className="mt-3 grid grid-cols-2 gap-3">
             {secondary.map((shot) => (
-              <figure key={shot.src} className="overflow-hidden rounded-md border border-line bg-panel">
+              <button
+                key={shot.src}
+                type="button"
+                onClick={() => onOpenScreenshot?.(shot)}
+                className="group overflow-hidden rounded-md border border-line bg-panel text-left focus:outline-none focus:ring-2 focus:ring-accent"
+                aria-label={`Open ${shot.label} screenshot`}
+              >
                 <img
                   src={shot.src}
                   alt={shot.alt}
                   className="aspect-[16/9] w-full object-cover object-top opacity-92 transition hover:scale-[1.02] hover:opacity-100"
                   loading="lazy"
                 />
-                <figcaption className="border-t border-line px-3 py-2 text-xs font-medium text-muted">
+                <span className="block border-t border-line px-3 py-2 text-xs font-medium text-muted">
                   {shot.label}
-                </figcaption>
-              </figure>
+                </span>
+              </button>
             ))}
           </div>
         ) : null}
@@ -302,6 +323,28 @@ function ProjectVisual({
 }
 
 function App() {
+  const [activeScreenshot, setActiveScreenshot] = useState<Screenshot | null>(null);
+
+  useEffect(() => {
+    if (!activeScreenshot) {
+      return;
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveScreenshot(null);
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [activeScreenshot]);
+
   return (
     <div className="relative min-h-screen overflow-hidden text-copy">
       <div className="noise pointer-events-none fixed inset-0 opacity-45" />
@@ -414,6 +457,7 @@ function App() {
                 featured
                 title="SupportHub product screens"
                 screenshots={projects[0].screenshots}
+                onOpenScreenshot={setActiveScreenshot}
               />
               <div className="mt-5 grid gap-3 sm:grid-cols-3">
                 {[
@@ -527,6 +571,7 @@ function App() {
                   featured={project.featured}
                   title={`${project.name} product screens`}
                   screenshots={project.screenshots}
+                  onOpenScreenshot={setActiveScreenshot}
                 />
                 <div>
                   <div className="mb-3 flex flex-wrap items-center gap-3">
@@ -638,6 +683,46 @@ function App() {
           </motion.div>
         </section>
       </main>
+
+      {activeScreenshot ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-md"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeScreenshot.label}
+          onClick={() => setActiveScreenshot(null)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.2 }}
+            className="relative max-h-[92vh] w-full max-w-7xl overflow-hidden rounded-lg border border-line bg-panel shadow-glow"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <div>
+                <p className="text-sm font-semibold text-white">{activeScreenshot.label}</p>
+                <p className="text-xs text-muted">Click outside or press Escape to close</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveScreenshot(null)}
+                className="grid h-10 w-10 place-items-center rounded-lg border border-line text-muted transition hover:border-accent/70 hover:text-white"
+                aria-label="Close screenshot"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="max-h-[82vh] overflow-auto bg-ink">
+              <img
+                src={activeScreenshot.src}
+                alt={activeScreenshot.alt}
+                className="mx-auto h-auto w-full max-w-none"
+              />
+            </div>
+          </motion.div>
+        </div>
+      ) : null}
     </div>
   );
 }
